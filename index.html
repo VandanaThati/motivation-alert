@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Motivation Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .timer {
+      font-size: 60px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .notification {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-size: 16px;
+      transition: top 0.5s ease;
+    }
+
+    .notification.show {
+      top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="notification" id="notification">
+  🔥 Great job! Stay focused and keep pushing forward!
+</div>
+
+<div class="container">
+  <h1>Focus Timer</h1>
+  <div class="timer" id="timer">10</div>
+</div>
+<script>
+  let timeLeft = 10;
+  const timerElement = document.getElementById("timer");
+  const notification = document.getElementById("notification");
+
+  const messages = [
+    "🔥 Stay focused! Success is built one step at a time.",
+    "💡 Small progress daily leads to big results.",
+    "🚀 Your future self will thank you for this effort.",
+    "📚 Discipline today, freedom tomorrow.",
+    "🎯 Focus beats motivation. Keep going!",
+    "🏆 Consistency is the real superpower."
+  ];
+
+  let lastMessageIndex = -1;
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerElement.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      showNotification();
+    }
+  }, 1000);
+
+  function getRandomMessage() {
+    let randomIndex;
+
+    do {
+      randomIndex = Math.floor(Math.random() * messages.length);
+    } while (randomIndex === lastMessageIndex);
+
+    lastMessageIndex = randomIndex;
+    return messages[randomIndex];
+  }
+
+  function showNotification() {
+    notification.textContent = getRandomMessage();
+    notification.classList.add("show");
+
+    setTimeout(() => {
+      notification.classList.remove("show");
+      resetTimer();
+    }, 4000);
+  }
+
+  function resetTimer() {
+    timeLeft = 10;
+    timerElement.textContent = timeLeft;
+
+    setTimeout(() => {
+      startTimer();
+    }, 1000);
+  }
+
+  function startTimer() {
+    const newCountdown = setInterval(() => {
+      timeLeft--;
+      timerElement.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(newCountdown);
+        showNotification();
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
